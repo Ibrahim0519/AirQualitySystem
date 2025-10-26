@@ -1,0 +1,188 @@
+/* 🌤️ General Styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fa;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+}
+
+/* 🧭 Header */
+header {
+    background-color: #1e3a8a;
+    color: white;
+    padding: 18px 18px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.title h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.subtitle {
+    margin: 4px 0 0;
+    font-size: 0.95rem;
+    opacity: 0.95;
+}
+
+.region {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.region-label {
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+select#regionSelect {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.95rem;
+}
+
+/* 📊 Dashboard Layout */
+.dashboard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 20px;
+}
+
+/* 📈 Chart Cards */
+.chart-card {
+    background-color: white;
+    border-radius: 15px;
+    padding: 20px;
+    width: 48%;
+    min-width: 350px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.chart-card:hover {
+    transform: translateY(-3px);
+}
+
+.chart-card h2 {
+    margin-bottom: 10px;
+    color: #1e3a8a;
+}
+
+/* 💨 AQI Summary Section */
+.summary {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(180deg, #eaf6ff 0%, #f7fbff 100%);
+}
+
+.summary h2 {
+    color: #0f172a;
+    margin-bottom: 16px;
+}
+
+.aqi-summary-card {
+    max-width: 980px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 26px 28px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
+    min-width: 320px;
+}
+
+.aqi-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.aqi-value {
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1;
+}
+
+.aqi-category {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.aqi-right {
+    text-align: right;
+}
+
+.aqi-right p {
+    margin: 0 0 8px 0;
+}
+
+.region-display {
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+/* Category colors */
+.aqi-summary-card.good {
+    border-left: 8px solid #10b981;
+    /* green */
+}
+
+.aqi-summary-card.moderate {
+    border-left: 8px solid #f59e0b;
+    /* orange-yellow */
+}
+
+.aqi-summary-card.unhealthy-sg {
+    border-left: 8px solid #f97316;
+    /* orange */
+}
+
+.aqi-summary-card.unhealthy {
+    border-left: 8px solid #ef4444;
+    /* red */
+}
+
+.aqi-summary-card.very-unhealthy {
+    border-left: 8px solid #7c3aed;
+    /* purple */
+}
+
+/* 🦶 Footer */
+footer {
+    background-color: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9rem;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+    .dashboard {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .chart-card {
+        width: 90%;
+    }
+}

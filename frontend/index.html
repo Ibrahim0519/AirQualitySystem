@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Quality Prediction Dashboard</title>
+    <link rel="stylesheet" href="/frontend/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <div class="title">
+                <h1>🌤️ Air Quality Prediction Dashboard</h1>
+                <p class="subtitle">Malaysia AQI Prediction System using Random Forest</p>
+            </div>
+
+            <!-- Static region selector to simulate choosing a location -->
+            <div class="region">
+                <label for="regionSelect" class="region-label">Region</label>
+                <select id="regionSelect">
+                    <option value="kuala_lumpur">Kuala Lumpur</option>
+                    <option value="penang">Penang</option>
+                    <option value="johor">Johor</option>
+                    <option value="sabah">Sabah</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD LAYOUT -->
+    <main class="dashboard">
+        <div class="chart-card">
+            <h2>Predicted AQI Over Time</h2>
+            <canvas id="aqiChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h2>Average Pollutant Levels</h2>
+            <canvas id="pollutantChart"></canvas>
+        </div>
+    </main>
+
+    <!-- AQI SUMMARY SECTION -->
+    <section class="summary">
+        <h2>Current Air Quality Summary</h2>
+
+        <!-- Big colored AQI summary card -->
+        <div id="aqiSummaryCard" class="aqi-summary-card">
+            <div class="aqi-left">
+                <div class="aqi-value" id="aqiValue">--</div>
+                <div class="aqi-category" id="aqiCategory">Loading...</div>
+            </div>
+            <div class="aqi-right">
+                <p id="latest-advice">Fetching latest advice...</p>
+                <div class="region-display">Region: <span id="currentRegion">Kuala Lumpur</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Air Quality Prediction System | Developed by Ibrahim Yahaya</p>
+    </footer>
+
+    <script src="/frontend/script.js"></script>
+</body>
+
+</html>
