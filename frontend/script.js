@@ -1,10 +1,16 @@
-// API endpoint from your FastAPI backend
-const API_URL = "http://127.0.0.1:8000/api/aqi_history";
+// API endpoint base from your FastAPI backend
+const API_BASE = "http://127.0.0.1:8000/api";
+
+function buildApiUrl(path, region) {
+    const url = new URL(API_BASE + path);
+    if (region) url.searchParams.append("region", region);
+    return url.toString();
+}
 
 // Fetch data and display chart + update AQI summary card
-async function fetchAQIData() {
+async function fetchAQIData(region = null) {
     try {
-        const response = await fetch(API_URL);
+        const response = await fetch(buildApiUrl('/aqi_history', region));
         const data = await response.json();
 
         const aqiValueEl = document.getElementById("aqiValue");
@@ -90,30 +96,31 @@ function getAdvice(category) {
 }
 
 // Second chart (pollutant data)
-const POLLUTANT_API = "http://127.0.0.1:8000/api/pollutant_summary";
-
-async function fetchPollutantData() {
+async function fetchPollutantData(region = null) {
     try {
-        const response = await fetch(POLLUTANT_API);
+        const response = await fetch(buildApiUrl('/pollutant_summary', region));
         const data = await response.json();
 
         if (data.length === 0) return;
 
-        // Pollutant names
-        const labels = ["PM10", "NO2", "SO2", "CO", "O3"];
+        // Pollutant names (include PM2.5)
+        const labels = ["PM2_5", "PM10", "NO2", "SO2", "CO", "O3"];
 
-        // Average pollutant levels across recent records
-        const avg = { PM10: 0, NO2: 0, SO2: 0, CO: 0, O3: 0 };
+        // Average pollutant levels across recent records (include PM2_5)
+        const avg = { PM2_5: 0, PM10: 0, NO2: 0, SO2: 0, CO: 0, O3: 0 };
         data.forEach(item => {
-            avg.PM10 += item.PM10;
-            avg.NO2 += item.NO2;
-            avg.SO2 += item.SO2;
-            avg.CO += item.CO;
-            avg.O3 += item.O3;
+            // guard for possibly missing fields
+            avg.PM2_5 += (item.PM2_5 || 0);
+            avg.PM10 += (item.PM10 || 0);
+            avg.NO2 += (item.NO2 || 0);
+            avg.SO2 += (item.SO2 || 0);
+            avg.CO += (item.CO || 0);
+            avg.O3 += (item.O3 || 0);
         });
 
         const n = data.length;
         const averages = [
+            avg.PM2_5 / n,
             avg.PM10 / n,
             avg.NO2 / n,
             avg.SO2 / n,
@@ -162,22 +169,27 @@ async function fetchPollutantData() {
     }
 }
 
-// Run both charts on page load
-fetchAQIData();
-fetchPollutantData();
-
-// Region selector behavior (static for now)
+// Region selector behavior (updates charts when changed)
 document.addEventListener("DOMContentLoaded", () => {
     const regionSelect = document.getElementById("regionSelect");
     const regionDisplay = document.getElementById("currentRegion");
+    const selectedRegion = regionSelect ? regionSelect.value : null;
+
+    // initial render using selected region
+    if (selectedRegion) {
+        regionDisplay && (regionDisplay.innerText = regionSelect.options[regionSelect.selectedIndex].text);
+    }
+    fetchAQIData(selectedRegion);
+    fetchPollutantData(selectedRegion);
+
     if (regionSelect && regionDisplay) {
-        // initialize
-        regionDisplay.innerText = regionSelect.options[regionSelect.selectedIndex].text;
         regionSelect.addEventListener("change", () => {
+            const region = regionSelect.value;
             regionDisplay.innerText = regionSelect.options[regionSelect.selectedIndex].text;
-            // For now, static selector: later this can trigger a fetch with a region param
-            // e.g. fetchAQIDataForRegion(regionSelect.value)
-            console.log("Region changed to", regionSelect.value);
+            // re-fetch charts for the newly selected region
+            fetchAQIData(region);
+            fetchPollutantData(region);
+            console.log("Region changed to", region);
         });
     }
 });
